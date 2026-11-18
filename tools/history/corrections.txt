@@ -1,0 +1,20 @@
+# Prompts that read as a correction of the agent (tools/history/cases.mjs, failure type "correction").
+#
+# One JavaScript regex per line, compiled with flags "giu". Blank lines and # comments ignored.
+# Only prompts that follow an answer in the same session are tested, so a session's opening
+# instruction never counts. A match is a candidate, not a verdict: /retro reads each one in
+# context and drops the false positives - tune this file when it keeps dropping the same kind.
+# (?<!\p{L}) and (?!\p{L}) stand in for \b, which does not see Polish letters.
+
+# --- Polish ---
+^nie(?!\p{L})[,.!]?\s*(tak|to|rób|ruszaj|zmieniaj|o to|chodzi|chcę|chciałem|potrzebuję)?
+(?<!\p{L})(źle|błędnie|nieprawda|pomyłka|pomyliłeś|pomyliłaś|zepsułeś|zepsułaś|zepsute|zepsuło)(?!\p{L})
+(?<!\p{L})(nie działa|nadal nie|dalej nie|wciąż nie|znowu|znów|jeszcze raz|ponownie to samo)(?!\p{L})
+(?<!\p{L})(cofnij|przywróć|wycofaj|odkręć)(?!\p{L})
+(?<!\p{L})(mówiłem|pisałem|prosiłem|już mówiłem|już pisałem|przecież)(?!\p{L})
+(?<!\p{L})(czemu nie|dlaczego nie|nie o to|nie tak|nie rób|przestań|stop)(?!\p{L})
+
+# --- English ---
+(?<!\p{L})(wrong|that's not|that is not|not what i|i said|i told you|already told|you broke|why did you)(?!\p{L})
+(?<!\p{L})(undo|revert|roll back|stop)(?!\p{L})
+(?<!\p{L})still (not|doesn't|does not|fails|failing|broken)(?!\p{L})

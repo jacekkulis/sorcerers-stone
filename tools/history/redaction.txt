@@ -1,0 +1,29 @@
+# Secrets masked before anything is written to the history log (tools/history/extract.mjs).
+#
+# One JavaScript regex per line, compiled with flags "gi". Blank lines and # comments ignored.
+# A named group (?<secret>...) masks only that group, so the key name stays readable
+# ("Password=[REDACTED]"); without it the whole match is masked.
+#
+# Scope: credentials only. Personal data is deliberately not masked here - the log keeps the
+# conversation as it was.
+
+# --- vendor API keys and tokens ---
+sk-ant-[a-z0-9_-]{20,}
+sk-(proj-)?[a-z0-9_-]{20,}
+(sk|rk|pk)_(live|test)_[a-z0-9]{16,}
+whsec_[a-z0-9]{16,}
+gh[pousr]_[a-z0-9]{30,}
+github_pat_[a-z0-9_]{40,}
+AKIA[0-9a-z]{16}
+AIza[0-9a-z_-]{35}
+xox[abpr]-[a-z0-9-]{10,}
+eyJ[a-z0-9_-]{10,}\.[a-z0-9_-]{10,}\.[a-z0-9_-]{10,}
+
+# --- key material ---
+-----BEGIN [a-z ]*PRIVATE KEY-----[\s\S]*?-----END [a-z ]*PRIVATE KEY-----
+
+# --- secrets carried by a key name ---
+Bearer\s+(?<secret>[a-z0-9._~+/-]{16,}=*)
+(AccountKey|SharedAccessKey|AccessKey|Password|Pwd|sig)=(?<secret>[^;&\s"']+)
+(password|passwd|secret|token|api[_-]?key|client[_-]?secret)["']?\s*[:=]\s*["']?(?<secret>[^\s"',;]{6,})
+://[^/\s:@]+:(?<secret>[^/\s@]+)@
