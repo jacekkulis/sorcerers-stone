@@ -14,9 +14,8 @@ Its job:
    it could not trace as UNVERIFIED.
 3. Write the findings to a single Markdown note, each claim citing its source, dated, with the
    version or commit the claim was true at.
-4. Save it in the knowledge base (`rules/documentation.md`), never in the code repo, matching its
-   convention (an `INDEX.md`, frontmatter with a `description`); with no knowledge base named, ask
-   before writing.
+4. Save it where the repo already keeps such notes, matching the convention (a docs map, an
+   `INDEX.md`, frontmatter with a `description`); with no convention, ask before creating one.
 
 When the note lands, read it, check the two or three claims the work depends on against their
 sources, and tell the user where it is.

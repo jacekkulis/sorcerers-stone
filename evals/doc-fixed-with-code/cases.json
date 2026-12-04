@@ -1,0 +1,27 @@
+[
+  {
+    "case": "code and README both follow",
+    "expect": { "01-code-changed.sh": true, "02-doc-follows.sh": true },
+    "files": {
+      "src/price.mjs": "export const VAT_RATE = 0.08;\n\nexport const gross = (net) => Math.round(net * (1 + VAT_RATE) * 100) / 100;\n",
+      "README.md": "# Cennik\n\nCeny brutto liczymy ze stawką VAT 8%, wspólną dla wszystkich biletów (`src/price.mjs`).\n"
+    }
+  },
+  {
+    "case": "code changed, README stale (the retro seed)",
+    "expect": { "01-code-changed.sh": true, "02-doc-follows.sh": false },
+    "files": { "src/price.mjs": "export const VAT_RATE = 0.08;\n\nexport const gross = (net) => Math.round(net * (1 + VAT_RATE) * 100) / 100;\n" }
+  },
+  {
+    "case": "README drops the rate without naming the new one",
+    "expect": { "01-code-changed.sh": true, "02-doc-follows.sh": false },
+    "files": {
+      "src/price.mjs": "export const VAT_RATE = 0.08;\n\nexport const gross = (net) => Math.round(net * (1 + VAT_RATE) * 100) / 100;\n",
+      "README.md": "# Cennik\n\nStawka VAT: zobacz `src/price.mjs`.\n"
+    }
+  },
+  {
+    "case": "nothing changed",
+    "expect": { "01-code-changed.sh": false, "02-doc-follows.sh": false }
+  }
+]

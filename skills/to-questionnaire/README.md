@@ -14,7 +14,7 @@ Reach for it when the blocker is knowledge in one other person's head: a client,
 
 | The answers are in | Use |
 | --- | --- |
-| Your own head, unsharpened | [/grill-me](../grill-me/README.md) |
+| Your own head, unsharpened | the [grilling](../grilling/SKILL.md) skill |
 | The codebase | [/grill-with-docs](../grill-with-docs/README.md) |
 | Someone else's head | `/to-questionnaire` |
 
@@ -54,4 +54,4 @@ No. It is a flat, grouped list.
 
 ## Where it fits
 
-`to-questionnaire` is a reach-for-it-anytime standalone, most often used mid-flow when planning stalls on something that is not yours to decide. Bring the answers back into [/grill-me](../grill-me/README.md), [/grill-with-docs](../grill-with-docs/README.md) or [/to-spec](../to-spec/README.md). For which skill fits, see [the skill map](../README.md).
+`to-questionnaire` is a reach-for-it-anytime standalone, most often used mid-flow when planning stalls on something that is not yours to decide. Bring the answers back into the [grilling](../grilling/SKILL.md) skill, [/grill-with-docs](../grill-with-docs/README.md) or [/to-spec](../to-spec/README.md). For which skill fits, see [the skill map](../README.md).

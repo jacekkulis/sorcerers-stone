@@ -23,6 +23,7 @@ import { join, basename, dirname } from 'node:path'
 import { homedir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { parseFrontmatter } from '../lib/frontmatter.mjs'
+import { sanitize } from '../lib/project-label.mjs'
 import { readLog, defaultPaths, argument } from './extract.mjs'
 
 const MIN_HITS = 2
@@ -32,8 +33,7 @@ const EXCERPT_CHARS = 300
 const DUE_MIN_HOURS = 24
 const DUE_MIN_SESSIONS = 5
 
-// Claude Code names a project's dir after its working directory, every non-alphanumeric as "-".
-export const sanitize = (path) => path.replace(/[^A-Za-z0-9]/g, '-')
+export { sanitize }
 
 const statePath = (outDir) => join(outDir, 'retro', 'memory-state.json')
 const readState = (outDir) => existsSync(statePath(outDir))

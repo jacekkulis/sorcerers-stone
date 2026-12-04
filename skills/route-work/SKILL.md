@@ -27,7 +27,7 @@ orchestrator the user did not ask for.
 | What the user just described | Route |
 |---|---|
 | A change or feature where scope, edge cases, or terms are not pinned down | `/grill-with-docs` |
-| Same, but the domain model is not in play (tooling, config, a one-off script) | `/grill-me` |
+| Same, but the domain model is not in play (tooling, config, a one-off script) | `grilling` — fires on its own |
 | Something too big to see the route through — fog, not just size | `/wayfinder` |
 | Something broken, throwing, failing, or slow | `diagnosing-bugs` — fires on its own |
 | A decision blocked on knowledge another person or team holds | `/to-questionnaire` |

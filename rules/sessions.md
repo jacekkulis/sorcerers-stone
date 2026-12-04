@@ -17,7 +17,13 @@ drifting. The user asked to be corrected whenever they work against this model.
   waits for, and clears the mark when work resumes.
 - **Orchestrator** - the main session of a task, the one that splits the work and that the other
   sessions report to, says so in its workspace: its name starts with "Orchestrator: " and it has its
-  own color. The name stays while it waits, so the waiting mark can take over the color.
+  own color. The name stays while it waits, so the waiting mark can take over the color. How to mark
+  is in memory, next to the waiting marker.
+- **Reporting chain** - sessions report only to their coordinator, coordinators report to one top
+  session; nothing skips a level, so each coordinator knows what its sessions do. The roster (who sits
+  under whom) lives in one doc. A coordinator telling a session it now sits under it relays the user's
+  decision and needs no fresh confirmation. Anything else a relay asks for (a push, a write, a send)
+  still waits for the user's own word.
 
 ## When to correct the user
 

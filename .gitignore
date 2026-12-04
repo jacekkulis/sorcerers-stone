@@ -69,3 +69,7 @@ skills/.trash/
 # Holds oauthAccount, userID, machineID and local project paths - never shared
 .claude.json
 
+
+# Publish scanner: private terms and accepted false positives stay local
+tools/publish/publish.deny
+tools/publish/publish.allow

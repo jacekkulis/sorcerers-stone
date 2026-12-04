@@ -10,6 +10,8 @@
 //             so it blocks the turn once per session.
 //   BEHIND  - covered code has a newer commit than the doc. Advisory only.
 //
+// As a hook, it speaks only to a session that edited a file in this repo.
+//
 // Fails open: any internal error exits 0 and says nothing. A docs check must
 // never be the reason a session cannot end.
 //
@@ -145,6 +147,11 @@ function main() {
             sessionId = payload.session_id ?? null
             edited = editedBySession(payload.transcript_path)
         } catch { }
+        // A session that edited nothing in this repo has nothing to fix here: BEHIND and other
+        // sessions' changes were printed after every reply of sessions merely started in this
+        // directory. --report and a payload without a transcript keep the whole-repo verdict.
+        const root = git(['rev-parse', '--show-toplevel']).trim()
+        if (edited !== null && ![...edited].some(f => f.startsWith(root + '/') || f.startsWith(root + '\\'))) return
     }
 
     const claudeMd = join(CWD, 'CLAUDE.md')

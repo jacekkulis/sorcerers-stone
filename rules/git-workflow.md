@@ -21,6 +21,10 @@ Several people commit to the same branches, so divergence is caught at
 
 Types: feat, fix, refactor, docs, test, chore, perf, ci
 
+No attribution in commits or PRs: no Co-Authored-By trailer, no "Generated with" line, no mention of
+Claude Code or any model. `~/.claude/settings.json` sets `attribution` to empty strings so the harness
+adds none either.
+
 ## Worktrees
 
 One task = one worktree = one agent session. The primary checkout stays on the main branch and is the

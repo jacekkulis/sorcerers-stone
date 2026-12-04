@@ -35,8 +35,8 @@ session starts synced instead of re-deriving. Grep it before inventing a name. P
 carrying a `CONTEXT.md` or `docs/glossary.md` keep working; migrate one to `GLOSSARY.md` when you
 next touch it.
 
-`/grill-with-docs` runs this whole section as a loop and writes the result; `/grill-me` is the same
-interview without the persistence. The discipline itself lives in the `domain-modeling` skill.
+`/grill-with-docs` runs this whole section as a loop and writes the result; asking to be grilled
+loads the `grilling` skill alone - the same interview without the persistence. The discipline itself lives in the `domain-modeling` skill.
 
 ## 2. Simplicity First
 
@@ -183,15 +183,26 @@ User: architect (backend/frontend). Thinks generically, design patterns.
   through. One question = one decision, recommendation as the first option. A wall of text hides the
   decision I actually have to make. A dismissed dialog means I'm answering in text (often by voice):
   repeat the same questions as a numbered list, recommendation first, for a "1. ok 2. …" reply
+- Within work I already gave the go for, a reversible technical choice (a library the project
+  already uses, file layout, command, how to implement or verify) is yours: take your
+  recommendation and name it in one line ("X over Y, reversible") so I can correct it afterwards.
+  Measured: I take the recommendation on ~80% of such questions, so a question costs more
+  than the occasional redo. It stays a question when the choice touches
+  the contract (§5), scope, money, visible wording or look, or cannot be undone cheaply.
+- Before a question or a "your step" goes to me, reach it yourself: search the code, repos,
+  knowledge base and memory, and run the step with the access you have. What is left is either a
+  fact only I know (does X exist, what did I promise, which one I mean) - it goes out without a
+  recommended option, a guessed fact is not advice - or a step the rules keep mine (push,
+  migrations, production settings, a side effect waiting for my word).
 - Elliptical shortcuts are OK
 - Knowledge base: <tool and location - vault path, workspace, tracker project>. What goes there and
   what stays in the repo: `rules/documentation.md`, "Knowledge base"
 - A write-up, summary or instructions meant for someone else is a local file (HTML or Markdown) at a
   path you name; publish an Artifact only when I ask for a link
-- When a turn ends waiting on my decision, approval or input, send a push notification
-  (PushNotification) saying in one line what you need - I often work away from the terminal and
-  answer from the phone. Exception: a reply to something I asked moments ago, while I am clearly
-  still at the terminal.
+- Push notifications (PushNotification) come only from the top session: one push per batch of
+  new "needs you" items, naming the count and the most urgent one. Not every session's wait is
+  urgent, so every other session puts what it needs from me into its report to its coordinator and
+  sends no push (`rules/sessions.md` › Reporting chain).
 
 ### Must-have principles
 

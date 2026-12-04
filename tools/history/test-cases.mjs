@@ -75,6 +75,41 @@ check('example shape', Object.keys(all.groups['stop-block'].examples[0]), ['at',
 check('denied carries the next prompt of its session', all.groups.denied.examples[0].next, 'zrób to inaczej')
 check('all: every example shown', buildCases({ outDir: root, until: '2026-10-21T00:00:00Z', corrections, all: true }).groups.denied.examples.length, 7)
 
+// --- amend and dismissed: user-side noise kept out of repeat, interrupt and denied ---
+const noiseRoot = mkdtempSync(join(tmpdir(), 'cases-noise-'))
+const writeTo = (dir, kind, rows) => {
+    mkdirSync(join(dir, kind), { recursive: true })
+    writeFileSync(join(dir, kind, '2026-10.jsonl'), rows.map((r) => JSON.stringify(r)).join('\n') + '\n')
+}
+const sec = (minute, second) => `2026-10-20T10:${String(minute).padStart(2, '0')}:${String(second).padStart(2, '0')}Z`
+const ps = (minute, second, session, prompt) => ({ at: sec(minute, second), project: '/repo', session, prompt, uuid: `${session}${minute}${second}` })
+const mail = 'dodaj w mailu krótkie zdanie o phishingu oraz hasłach'
+const mailExtended = `${mail} i o tym ze nie wysylam danych`
+writeTo(noiseRoot, 'prompts', [
+    ps(40, 0, 'c', mail),
+    ps(40, 20, 'c', mailExtended),
+    ps(50, 0, 'c', mailExtended),
+    ps(41, 0, 'd', 'sprawdz logi serwera produkcyjnego z ostatniej nocy'),
+    ps(45, 0, 'd', 'sprawdz logi serwera produkcyjnego z ostatniej nocy'),
+    ps(42, 0, 'e', 'opisz architekture modulu platnosci bardzo szczegolowo'),
+    ps(43, 0, 'e', 'zamiast tego zrob liste plikow do usuniecia'),
+])
+writeTo(noiseRoot, 'answers', [
+    { at: sec(41, 0), project: '/repo', session: 'c', answer: 'Dodane.', promptUuid: 'c4020' },
+])
+writeTo(noiseRoot, 'events', [
+    { at: sec(40, 10), project: '/repo', session: 'c', type: 'interrupt', detail: '[Request interrupted by user]', uuid: 'n1' },
+    { at: sec(42, 30), project: '/repo', session: 'e', type: 'interrupt', detail: '[Request interrupted by user]', uuid: 'n2' },
+    { at: sec(51, 0), project: '/repo', session: 'c', type: 'denied', detail: 'AskUserQuestion:', uuid: 'n3' },
+    { at: sec(52, 0), project: '/repo', session: 'c', type: 'denied', detail: 'Bash: rm -rf build', uuid: 'n4' },
+])
+const noise = buildCases({ outDir: noiseRoot, until: '2026-10-21T00:00:00Z', corrections })
+check('unanswered resend within 2 min is amend, with the earlier prompt as context', noise.groups.amend?.examples.map((c) => [c.excerpt, c.context]), [[mailExtended, mail]])
+check('resend after an answer, or after 2 min, stays repeat', noise.groups.repeat?.examples.map((c) => c.session).sort(), ['c', 'd'])
+check('interrupt followed by an amend is folded into the amend', noise.groups.interrupt?.examples.map((c) => c.session), ['e'])
+check('dismissed question dialog is its own type, other denials stay denied', [noise.groups.dismissed?.count, noise.groups.denied?.examples.map((c) => c.excerpt)], [1, ['Bash: rm -rf build']])
+rmSync(noiseRoot, { recursive: true, force: true })
+
 // --- the window starts at the newest retro's `until` ---
 mkdirSync(join(root, 'retro', 'proposals'), { recursive: true })
 writeFileSync(join(root, 'retro', 'proposals', '2026-10-01.md'), '---\nuntil: 2026-10-01T00:00:00Z\n---\n')

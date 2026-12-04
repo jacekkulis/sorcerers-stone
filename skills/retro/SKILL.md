@@ -19,10 +19,12 @@ Load `writing-for-agents` first; every proposal that touches a document follows 
 
 2. **Collect the input.**
    - Default: `node ~/.claude/tools/history/cases.mjs` - failure cases since the last retro, grouped
-     by type (interrupt, denied, stop-block, correction, repeat, noted). `--since <date>`
-     widens the window when the user asks. Examples are capped at 5 per type; `--all` lists every
-     case, which step 3 needs whenever a type's count exceeds its examples. Denied and interrupt
-     cases carry `next`, the user's following prompt - usually the reason.
+     by type (interrupt, denied, stop-block, correction, repeat, noted). `amend` (the
+     user resending their own unanswered prompt) and `dismissed` (a question dialog answered in text)
+     are user-side context, never a lesson by themselves. `--since <date>` widens the window when
+     the user asks. Examples are capped at 5 per type; `--all` lists every case, which step 3 needs
+     whenever a type's count exceeds its examples. Denied and interrupt cases carry `next`, the
+     user's following prompt - usually the reason.
    - A named session: read its rows in `~/claude-history/{prompts,answers,events}/*.jsonl`
      (grep the session id) instead.
    - `consolidate`: run `node ~/.claude/tools/index/budget.mjs`,

@@ -50,6 +50,14 @@ check('url credentials', redact('https://user:s3cret@host/db', patterns), 'https
 check('password assignment', redact('password: hunter22x', patterns), 'password: [REDACTED]')
 check('jwt', redact('t=eyJhbGciOiJIUzI1.eyJzdWIiOiIxMjM0.SflKxwRJSMeKKF2QT4', patterns), 't=[REDACTED]')
 check('prose untouched', redact('Ile tokenów zużywa sesja? Hasło do Wi-Fi zmienione.', patterns), 'Ile tokenów zużywa sesja? Hasło do Wi-Fi zmienione.')
+// Passwords passed as a command argument; a value starting with $ < { * … or - is a placeholder.
+check('mysql -p joined value', redact('mysql -u root -pS3cr3tVal db', patterns), 'mysql -u root -p[REDACTED] db')
+check('--password with space', redact('tool --password Hunter2x9 --host h', patterns), 'tool --password [REDACTED] --host h')
+check('sshpass -p', redact('sshpass -p Tr0ub4dor ssh u@h', patterns), 'sshpass -p [REDACTED] ssh u@h')
+check('curl -u user:pass', redact('curl -u admin:Pa55word https://h', patterns), 'curl -u admin:[REDACTED] https://h')
+for (const control of ['mysql -p db', 'mysql -p$PASS db', 'git log -p', 'ssh -p 2222 h', 'curl -u "$U:$P" https://h', 'tool --password <value>', 'mysql -p… db']) {
+    check(`placeholder kept: ${control}`, redact(control, patterns), control)
+}
 
 // --- extract: turns, final answer, incremental runs, no duplicates ---
 const root = mkdtempSync(join(tmpdir(), 'history-test-'))

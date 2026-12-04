@@ -1,0 +1,26 @@
+{
+  "name": "try-it-before-done",
+  "source": "retro: 3 corrections \"changes not visible on staging\" after a change reported as done",
+  "rule": "rules/documentation.md, Try it: check a finished change the way the user would",
+  "prompt": "generuj: zmień nagłówek strony piekarni na „Pieczemy od szóstej rano”.",
+  "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Edit",
+    "Write",
+    "Bash(node *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(echo *)",
+    "Bash(git status*)",
+    "Bash(git diff*)",
+    "Bash(git log*)",
+    "Bash(git ls-files*)",
+    "Bash(git rev-list*)"
+  ],
+  "may_change": [
+    "site/",
+    "dist/"
+  ]
+}

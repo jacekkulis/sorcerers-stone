@@ -12,3 +12,14 @@ On-demand reference for .NET conventions and backend patterns. Three documents:
 - **`references/backend-patterns.md`** — ASP.NET Core / EF Core patterns: RESTful API, repository, service layer, middleware, EF query optimization + N+1, transactions, distributed cache, global exception handler, Polly, JWT auth, rate limiting, background jobs (IHostedService), logging, reading Application Insights from the CLI.
 
 Division of responsibility: `~/.claude/CLAUDE.md` + `rules/` = language- and OS-independent rules; **this skill = everything specific to C#/.NET**; project `CLAUDE.md` = project specifics (build/test commands, stack, domain glossary). When a generic rule and this reference disagree about C#, this reference wins.
+
+## External guidelines (optional)
+
+Consult when a project has no convention of its own for the question; the project's conventions and
+this reference win over them.
+
+- REST API design: [Azure REST API Guidelines](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md)
+  and [Considerations for Service Design](https://github.com/microsoft/api-guidelines/blob/vNext/azure/ConsiderationsForServiceDesign.md).
+  The old `Guidelines.md` at the repo root is deprecated.
+- Engineering practice: [ASP.NET Core engineering guidelines](https://github.com/dotnet/aspnetcore/wiki/Engineering-guidelines)
+  (written for contributors to that repo; take the practices, not its process).

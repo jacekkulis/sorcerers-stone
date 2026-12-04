@@ -14,7 +14,7 @@ The trigger is narrow: the effort is larger than one session can hold and the ro
 
 | What you have | What to run |
 | --- | --- |
-| A feature you can settle in one sitting | [/grill-with-docs](../grill-with-docs/README.md), or [/grill-me](../grill-me/README.md) without a codebase |
+| A feature you can settle in one sitting | [/grill-with-docs](../grill-with-docs/README.md), or the [grilling](../grilling/SKILL.md) skill without a codebase |
 | A large or foggy effort spanning many sessions | `/wayfinder` |
 | Deciding already done | [/to-spec](../to-spec/README.md), skip the map |
 | A cleared map | [/to-spec](../to-spec/README.md), then [/to-tickets](../to-tickets/README.md) and [/implement](../implement/README.md) |

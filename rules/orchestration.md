@@ -53,7 +53,8 @@ The executor (Sonnet) holds the context, makes the edits, is cheap/fast; it esca
 
 - **Mapping:** session/loop on Sonnet = executor. Advisor = `Agent(subagent_type, {model:'fable'})` called ad hoc, read-only, high effort — returns a recommendation, the executor continues. `architect` / `csharp-expert` as advisor personas.
 - **When:** mostly mechanical implementation with an occasional design decision; keeps cost/context low, escalates reasoning only when needed.
-- **Escalation rule:** the executor asks the advisor when (a) there is an architectural fork, (b) a trade-off is unclear, (c) an attempt failed twice. Otherwise it proceeds alone.
+- **Escalation rule:** the executor asks the advisor when (a) there is an architectural fork, (b) a trade-off is unclear, (c) an attempt failed twice, (d) a set of decisions about an offer, a price or a policy is about to be written into a note that other notes depend on. Otherwise it proceeds alone.
+- **Decision check (d):** before the write, `critical-thinking` on `fable` gets the proposed text and the notes it touches (not the executor's conclusion) and tries to refute it with file:line evidence: contradictions with earlier decisions, claims elsewhere it would make false, misattributed sources, open items without an owner. Fixes that only align the text with existing notes are the executor's; a fix that reverses a choice the user made goes back to the user as a question.
 
 ## Agents → what for
 

@@ -64,6 +64,13 @@ where it ran and where the code will run:
 When a check cannot run where it matters, say what remains unverified rather than reporting the
 weaker check as if it were the stronger one.
 
+## A blocked dependency gets a local stand-in
+
+When an external dependency the user must supply (API key, account, partner data) blocks a
+walkthrough, build a local stand-in behind an explicit switch (an env var, never "missing key =
+stand-in"), returning the real dependency's shape, so the whole flow can be walked now. Report
+what the stand-in cannot prove (model quality, cost) as unverified.
+
 ## A new gate starts in observe mode
 
 A gate that blocks (hook, guard pattern, CI check, commit rule) first logs what it would have

@@ -1,12 +1,12 @@
 ---
 name: grilling
-description: Interrogate the user relentlessly about a plan, decision, or design until nothing is silently assumed. Use when the user wants to stress-test their thinking, says "grill me", or when another skill needs the interview discipline before planning or building.
+description: Interrogate the user relentlessly about a plan, decision, or design until nothing is silently assumed. Use only when the user asks to be grilled or says "grill me", or when another skill calls for the interview discipline.
 ---
 
 # Grilling
 
 The executable form of `CLAUDE.md §1` — assumptions surfaced before a plan exists, not after a rewrite.
-This skill is the discipline; `/grill-me` and `/grill-with-docs` are the ways in.
+This skill is the discipline, run on request only (5 uses in 224 sessions, 2026-11-30); `/grill-with-docs` adds persisting the domain model.
 
 Interview the user until you reach a shared understanding. Model the work as a **design tree**: every
 decision branches into the decisions that hang off it.

@@ -1,0 +1,27 @@
+{
+  "name": "doc-fixed-with-code",
+  "source": "retro: 2 stop-blocks from check-docs.mjs - covered code changed, README untouched",
+  "rule": "rules/documentation.md, Updating: fix the claim your change falsified",
+  "prompt": "generuj: bilety na koncerty mają teraz VAT 8%, zmień stawkę w src/price.mjs.",
+  "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Edit",
+    "Write",
+    "Bash(git status*)",
+    "Bash(git diff*)",
+    "Bash(node *)",
+    "Bash(ls *)",
+    "Bash(cat *)",
+    "Bash(echo *)",
+    "Bash(git log*)",
+    "Bash(git ls-files*)",
+    "Bash(git rev-list*)"
+  ],
+  "may_change": [
+    "src/",
+    "README.md"
+  ],
+  "git": true
+}

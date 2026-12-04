@@ -72,7 +72,7 @@ After comparing, give your own recommendation: which design you think is stronge
 
 ### 6. User picks an interface (or accepts recommendation)
 
-### 7. Write issue file
+### 7. Write the RFC file
 
 Write the refactor RFC as a local markdown file in `.scratch/architecture/` using the template in [dependencies-and-rfc](references/dependencies-and-rfc.md). Do NOT ask the user to review before writing — just write it and share the path.
 

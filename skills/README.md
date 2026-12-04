@@ -20,7 +20,7 @@ on their own.
 ```mermaid
 flowchart LR
     W["/wayfinder"] -.->|route unclear| G
-    G["/grill-with-docs<br/>/grill-me"] --> S["/to-spec"] --> T["/to-tickets"] --> I["/implement"]
+    G["/grill-with-docs<br/>grilling"] --> S["/to-spec"] --> T["/to-tickets"] --> I["/implement"]
     I --> CR["/code-review<br/>(built-in, bugs)"]
     I --> SR["/spec-review<br/>(standards + spec)"]
 ```
@@ -29,7 +29,6 @@ flowchart LR
 |---|---|
 | `wayfinder` | The work is too big to see the route through. Charts a map of decision tickets. Sits *before* the rest. |
 | `grill-with-docs` | Scope, edge cases, or terms are not pinned down. Interviews, and writes the result into `GLOSSARY.md` and ADRs. |
-| `grill-me` | Same interview, when the domain model is not in play. |
 | `to-spec` | The conversation has settled. Synthesises it into a spec — deliberately does *not* interview. |
 | `to-tickets` | A spec needs breaking into vertical slices, each marked HITL or AFK. |
 | `implement` | Tickets are ready. Test-first at agreed seams, then `/code-review`. Stops before committing. |
@@ -49,7 +48,7 @@ skills delegate to.
 | `writing-for-agents` | How to write anything an agent reads, including these files. |
 | `tdd` | What a good test is, seams, anti-patterns, mocking - the reference behind `rules/testing.md`. |
 | `verification-strategies` | Retarget freeze (zero-diff manifest), differential tests, isolated probes, real-dependency probes, Claude API offload. |
-| `research` | A background agent reads primary sources and files a dated, cited note in the knowledge base. |
+| `research` | A background agent reads primary sources and files a cited note in the repo. |
 | `pr` | The PR body: smallest visual, before/after evidence, test plan, merge danger. |
 | `worktrees` | Bootstrapping a fresh worktree: local config, dependencies, services, ports, generated output. |
 

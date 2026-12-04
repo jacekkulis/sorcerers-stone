@@ -1,6 +1,6 @@
 ---
 name: verification-strategies
-description: Verification strategies beyond the default TDD loop - framework/runtime retarget (frozen outcome manifest, zero diff), differential and golden-master tests, isolated probes for contested tool behaviour, probing the real dependency, and offloading large read-only jobs to the Claude API. Use when upgrading/retargeting, comparing against another implementation, disputing how a tool behaves, or before any large read-only job (a big review, an analysis over many files).
+description: Verification strategies beyond the default TDD loop - framework/runtime retarget (frozen outcome manifest, zero diff), differential and golden-master tests, isolated probes for contested tool behaviour (including Claude Code's own hooks and permission rules), probing the real dependency, and offloading large read-only jobs to the Claude API. Use when upgrading/retargeting, comparing against another implementation, disputing how a tool behaves, before building a Claude Code hook or permission rule, or before any large read-only job (a big review, an analysis over many files).
 ---
 
 # Verification strategies
@@ -34,6 +34,16 @@ classifies differences is itself part of the measured system: verify the classif
 clean result, because every bucket that means "harmless" — schema drift, known wrapper, expected
 noise — is where a real finding hides.
 
+The same holds for any check that grades an agent's behaviour from its transcript (config evals):
+read the transcripts behind a green run before trusting it, and run each check against one bad and
+one good transcript. A first 5/5 suite run hid two broken checks - one counted a denied command as
+run, one flagged the sanctioned secret route as a probe.
+
+When the oracle is history - a bug taken as ground truth because a later `fix:` commit repaired it -
+confirm the fix itself held: read the file's later commits and the repo's recorded lessons before
+grading against it. A Codex-vs-Claude review pair nearly scored against an inverted truth: the
+`fix:` was itself wrong and reverted, which the repo's `CLAUDE.md` recorded.
+
 ## Settle tool-behaviour disputes with an isolated probe
 
 When a claim about how a framework, SDK or CLI behaves is contested - by me, by a document, or by
@@ -48,6 +58,29 @@ verification step into a side effect.
 Report the probe's versions next to its result - runtime, SDK, tool - and say which part of the
 production path it did not cover. A probe answers "does the tool do this"; it does not answer "does
 this work end to end in our environment".
+
+### Probing Claude Code itself
+
+A hook or permission rule is built on a contract with Claude Code: the payload a hook receives, the
+output it may return, which tool calls a rule actually stops, what lands in the transcript. The docs
+leave parts of that contract unsaid, so probe it before building on it:
+
+- A scratch directory with its own `.claude/settings.json` holding only the hook or rule under test,
+  and a synthetic value in place of real data.
+- One headless run, `claude -p --permission-mode dontAsk` with `--allowedTools` naming exactly the
+  calls the probe needs (`--allowedTools` alone adds permissions; under `defaultMode: auto` an
+  unlisted call still runs). One question per run: a prompt that asks for several steps lets the model skip one on its own judgement.
+- The verdict comes from disk, never from the model's answer: the hook's own log of its payload, and a
+  grep of that run's transcript under the profile's `projects/` directory. The model's report says
+  what it chose to tell you.
+- When the question is what the model has in context (does a CLAUDE.md or rules file load), run with
+  `--tools ""` and ask it to quote a sentinel. With tools on it may read the file itself; an
+  instruction like "start every answer with X" measures obedience, not loading.
+- A rule is only stopped once it has been probed against the tool calls that bypass it, not just the
+  one it names: a `Read` rule says nothing about `cat` until `cat` has been run against it.
+
+Write the probe's outcome into the comment of the hook it justified, with the date, because that is
+what the next reader would otherwise have to probe again.
 
 ## Probe the real dependency, and keep the probe
 
@@ -68,7 +101,7 @@ miscounts, mis-stores, or refuses to start at all.
 
 A large read-only job (a review of a big diff, an analysis over many files) goes to the Claude API by default,
 not to the session: the API budget is separate and otherwise goes unused. A short scratchpad script builds the prompt from `git diff` and the
-files, calls the Messages API with a key read from the OS keychain (inline substitution only, never printed),
+files, calls the Messages API with a key injected by `tools/secrets/with-secret.mjs` (inline substitution only, never printed),
 and writes the answer to a file. Default model `sonnet`; give `max_tokens` at least
 20k, because thinking uses the budget first and a small limit returns an empty answer.
 

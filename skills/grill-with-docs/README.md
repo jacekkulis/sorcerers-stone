@@ -2,13 +2,13 @@
 
 ## What it does
 
-`/grill-with-docs` runs the same interview as [/grill-me](../grill-me/README.md), in rounds with a recommended answer to every question, and adds the persistence half. While it grills, the [domain-modeling](../domain-modeling/SKILL.md) skill challenges your terms against `GLOSSARY.md`, sharpens vague words, invents edge-case scenarios, and cross-checks your claims against the code.
+`/grill-with-docs` runs the same interview as the [grilling](../grilling/SKILL.md) skill, in rounds with a recommended answer to every question, and adds the persistence half. While it grills, the [domain-modeling](../domain-modeling/SKILL.md) skill challenges your terms against `GLOSSARY.md`, sharpens vague words, invents edge-case scenarios, and cross-checks your claims against the code.
 
 It is stateful. When a term is resolved, it goes into `GLOSSARY.md` right then, not in a batch at the end. A decision becomes an ADR in `docs/adr/` only if it is hard to reverse, surprising without context, and a real trade-off, and never without your approval.
 
 ## When to reach for it
 
-You invoke this by typing `/grill-with-docs`, and the agent won't reach for it on its own. It is the default entry point for any non-trivial task, because the agreed terms have to be persisted before a plan exists. Use plain [/grill-me](../grill-me/README.md) only when the session will not touch the domain model.
+You invoke this by typing `/grill-with-docs`, and the agent won't reach for it on its own. It is the default entry point for any non-trivial task, because the agreed terms have to be persisted before a plan exists. Use plain the [grilling](../grilling/SKILL.md) skill only when the session will not touch the domain model.
 
 ## Prerequisites
 

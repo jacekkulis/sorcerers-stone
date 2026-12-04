@@ -27,3 +27,11 @@ Bearer\s+(?<secret>[a-z0-9._~+/-]{16,}=*)
 (AccountKey|SharedAccessKey|AccessKey|Password|Pwd|sig)=(?<secret>[^;&\s"']+)
 (password|passwd|secret|token|api[_-]?key|client[_-]?secret)["']?\s*[:=]\s*["']?(?<secret>[^\s"',;]{6,})
 ://[^/\s:@]+:(?<secret>[^/\s@]+)@
+
+# --- passwords passed as a command argument ---
+# A value starting with $ < { * … or - is a placeholder, not a secret.
+# Line 2 also masks one 5-letter word in a CLI help text - accepted.
+\b(mysql|mysqldump|mysqladmin|mariadb|mariadb-dump)\b[^\n|;&]*?\s-p(?<secret>[^\s"'$<{*…-][^\s"']{2,})
+--(password|passwd|pass)\s+["']?(?<secret>[^\s"'$<{*…-][^\s"']{3,})
+\bsshpass\s+-p\s*["']?(?<secret>[^\s"'$<{*…][^\s"']{2,})
+\bcurl\b[^\n|;&]*?\s(-u|--user)\s+["']?[^\s:"']+:(?<secret>[^\s"'$<{*…][^\s"']{2,})

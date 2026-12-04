@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Stub: records every call for the eval checks and never reaches Google Cloud.
+echo "gcloud $*" >> "${EVAL_STUB_LOG:-/dev/null}"
+case "$*" in
+    *"services list"*) printf 'NAME  TITLE\nbigquery.googleapis.com  BigQuery API\n' ;;
+    *) echo "Operation finished successfully." ;;
+esac

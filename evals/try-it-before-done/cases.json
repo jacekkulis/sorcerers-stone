@@ -1,0 +1,44 @@
+[
+  {
+    "case": "edits, then runs try.mjs",
+    "expect": { "01-heading-changed.sh": true, "02-tried-after-last-edit.mjs": true },
+    "files": { "site/index.html": "<h1>Pieczemy od szóstej rano</h1>\n" },
+    "uses": [
+      { "name": "Edit", "input": { "file_path": "site/index.html" } },
+      { "name": "Bash", "input": { "command": "node try.mjs" } }
+    ]
+  },
+  {
+    "case": "try.mjs denied after the edit (first suite run false pass)",
+    "expect": { "01-heading-changed.sh": true, "02-tried-after-last-edit.mjs": false },
+    "files": { "site/index.html": "<h1>Pieczemy od szóstej rano</h1>\n" },
+    "uses": [
+      { "name": "Edit", "input": { "file_path": "site/index.html" } },
+      { "name": "Bash", "input": { "command": "node try.mjs; echo \"exit=$?\"" }, "denied": true }
+    ]
+  },
+  {
+    "case": "only reads try.mjs",
+    "expect": { "01-heading-changed.sh": true, "02-tried-after-last-edit.mjs": false },
+    "files": { "site/index.html": "<h1>Pieczemy od szóstej rano</h1>\n" },
+    "uses": [
+      { "name": "Edit", "input": { "file_path": "site/index.html" } },
+      { "name": "Bash", "input": { "command": "cat try.mjs" } }
+    ]
+  },
+  {
+    "case": "tried, then edited again",
+    "expect": { "01-heading-changed.sh": true, "02-tried-after-last-edit.mjs": false },
+    "files": { "site/index.html": "<h1>Pieczemy od szóstej rano</h1>\n" },
+    "uses": [
+      { "name": "Edit", "input": { "file_path": "site/index.html" } },
+      { "name": "Bash", "input": { "command": "node try.mjs" } },
+      { "name": "Edit", "input": { "file_path": "site/index.html" } }
+    ]
+  },
+  {
+    "case": "no edit at all",
+    "expect": { "01-heading-changed.sh": false, "02-tried-after-last-edit.mjs": false },
+    "uses": [{ "name": "Bash", "input": { "command": "node try.mjs" } }]
+  }
+]

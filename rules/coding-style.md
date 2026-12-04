@@ -32,6 +32,12 @@ actually uses. Quote those verbatim rather than translating them.
 Localised tool output is worth one further note when reporting: a build or test summary in another
 language still has to be read accurately, so quote the counts rather than the wording.
 
+## Bulk edits
+
+Regex edits across many files on macOS go through `perl -pi -e`, not `sed`: BSD sed has no
+alternation and fails silently. After any bulk link rewrite, verify by resolving every link, not by
+counting changed files.
+
 ## Code Quality Checklist
 
 Before marking work complete:

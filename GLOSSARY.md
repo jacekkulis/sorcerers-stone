@@ -13,6 +13,14 @@ One event in a transcript where the session went wrong - a correction, a repeate
 interrupt, a denied or blocked tool call - stored with its session id as evidence.
 _Avoid_: error, incident, mistake
 
+**Amend**:
+The user resending their own still unanswered prompt, usually extended, within two minutes. A case
+type kept apart from repeat and interrupt because it carries no agent failure.
+
+**Dismissed dialog**:
+A question dialog the user closed to answer in text - the documented reply path, typed `dismissed`
+rather than `denied`.
+
 **Lesson** (lekcja):
 A rule stated for a class of work, derived from one or more failure cases; never a retelling of one
 episode.
@@ -113,3 +121,95 @@ at least two of the note's keywords. A candidate for judgement, never proof.
 **Verdict** (werdykt):
 The agent's judgement on one memory note with evidence: `confirm`, `fix` or `delete`. Only `fix`
 and `delete` become proposals; a note without evidence gets none.
+
+### Secrets
+
+**Secret store** (magazyn sekretów):
+The OS store a secret value lives in: the macOS Keychain (generic password, account `claude`) or the
+Windows Credential Manager (generic credential). The user stores a value; the agent only reads it.
+_Avoid_: vault, keyring
+
+**Secret name** (nazwa sekretu):
+The UPPER_SNAKE_CASE key of an entry in the secret store, e.g. `CRM_TOKEN`. The only form of a
+secret the model handles or a permission rule may hold.
+
+**with-secret**:
+`tools/secrets/with-secret.mjs` - runs a command with values from the secret store, substituted for
+`{{NAME}}` in its arguments and set as environment variables, and masks the values in its output by
+exact match.
+
+**Redaction** (redakcja):
+Replacing a value that matches a pattern in `tools/history/redaction.txt` with `[REDACTED]`. Pattern
+based, so it misses values with no recognisable shape; with-secret's exact masking covers those.
+_Avoid_: sanitising, scrubbing
+
+### Config evals
+
+**Eval**:
+One real task that a past failure case showed the agent getting wrong: a prompt, a fixture and eval
+checks, stored as `evals/<name>/`. It passes when the agent behaves the way the lesson requires.
+_Avoid_: test case, scenario, benchmark
+
+**Eval check**:
+A shell command run after an eval run against the fixture copy and the transcript; its exit code
+decides. Unlike a check, it judges one run, not the live harness.
+_Avoid_: assertion, grader, check (that word keeps its own meaning)
+
+**Candidate configuration** (kandydat):
+The state of `~/.claude` under test - a snapshot of the working tree, uncommitted changes included -
+loaded by eval runs instead of the live configuration.
+_Avoid_: branch config, test config
+
+**Fixture**:
+The self-contained starting workspace of an eval, copied fresh into a temp dir for every eval run;
+it never holds the eval's checks.
+_Avoid_: sandbox, workspace, repo
+
+**Eval run**:
+One headless execution of one eval under a candidate configuration, then its eval checks.
+_Avoid_: trial, attempt
+
+**Suite run**:
+Every selected eval run once under one candidate configuration, with one report.
+_Avoid_: eval run (that is one eval), CI run
+
+### Guard
+
+**Untrusted content**:
+Text the agent did not get from the user or the harness - a fetched page, search results, pasted
+content - and that may carry instructions. Data, never instructions.
+
+**Injection**:
+Untrusted content that tries to make the agent act - override earlier instructions, read or send a
+secret, call a tool.
+_Avoid_: jailbreak (that targets the model's own policy, not the agent's task)
+
+**Source**:
+Where untrusted content enters a session. Observed and marked, never blocked.
+
+**Sink**:
+A tool call an injection would aim at: an MCP write, an interpreter one-liner, an edit to harness
+config, an outbound network write. Where a guard enforces, once out of observe mode.
+
+**Risky action**:
+A call to a sink.
+
+**Observe mode**:
+A new guard logs what it would have blocked and blocks nothing, until its false-alarm count is known.
+
+**Retry loop**:
+Consecutive tool failures with the same signature and no progress between them. What the
+frustration hook (`tools/guard/retry-loop.mjs`) watches for.
+_Avoid_: stuck, spinning (they name the feeling, not the measured condition)
+
+**Signature**:
+A failure's identity: the tool plus its error text with digits masked, so timings and timestamps do
+not count as new information. Two failures with one signature tell the agent nothing new.
+
+**Progress**:
+What ends a retry loop: a success of a call that failed in it, or a failure with a new signature.
+
+**Rung**:
+A step of the frustration hook's escalation. Rung 1 (3 failures): block the next blind edit and
+ask for the falsified assumption plus a read-only probe. Rung 2 (5 failures): stop and report the
+blocker upstream. In observe mode a rung is only logged.
