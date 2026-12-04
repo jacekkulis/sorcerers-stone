@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Two ways to keep an AI apprentice in line: organization (a hierarchy and a rule for every case) and nature (reflexes and signals that fade)</title>
+  <rect x="0" y="0" width="960" height="500" rx="22" fill="#fbf8f1"/>
+
+  <!-- ORGANIZATION -->
+  <rect x="20" y="20" width="400" height="460" rx="18" fill="#f1f1f4" stroke="#6b6b80" stroke-width="2"/>
+  <text x="220" y="58" font-size="22" font-weight="700" fill="#2d2d3a" text-anchor="middle">🏛️ Organization</text>
+  <text x="220" y="80" font-size="13" fill="#55556a" text-anchor="middle">a tree of bosses, a rule for every case</text>
+
+  <g stroke="#8a8aa0" stroke-width="2" fill="none">
+    <path d="M220 132 L120 182"/><path d="M220 132 L320 182"/>
+    <path d="M120 222 L75 272"/><path d="M120 222 L165 272"/>
+    <path d="M320 222 L275 272"/><path d="M320 222 L365 272"/>
+  </g>
+  <g text-anchor="middle">
+    <circle cx="220" cy="112" r="24" fill="#ffffff" stroke="#6b6b80" stroke-width="2"/>
+    <text x="220" y="122" font-size="26">👑</text>
+    <circle cx="120" cy="202" r="22" fill="#ffffff" stroke="#6b6b80" stroke-width="2"/>
+    <text x="120" y="211" font-size="22">🧑‍💼</text>
+    <circle cx="320" cy="202" r="22" fill="#ffffff" stroke="#6b6b80" stroke-width="2"/>
+    <text x="320" y="211" font-size="22">🧑‍💼</text>
+    <circle cx="75" cy="290" r="19" fill="#ffffff" stroke="#6b6b80" stroke-width="2"/><text x="75" y="298" font-size="19">🤖</text>
+    <circle cx="165" cy="290" r="19" fill="#ffffff" stroke="#6b6b80" stroke-width="2"/><text x="165" y="298" font-size="19">🤖</text>
+    <circle cx="275" cy="290" r="19" fill="#ffffff" stroke="#6b6b80" stroke-width="2"/><text x="275" y="298" font-size="19">🤖</text>
+    <circle cx="365" cy="290" r="19" fill="#ffffff" stroke="#6b6b80" stroke-width="2"/><text x="365" y="298" font-size="19">🤖</text>
+  </g>
+  <text x="400" y="152" font-size="12" fill="#55556a" text-anchor="end">reports go</text>
+  <text x="400" y="167" font-size="12" fill="#55556a" text-anchor="end">up the tree ⬆</text>
+
+  <text x="220" y="356" font-size="26" text-anchor="middle">📜📜📜📜📜📜</text>
+  <text x="220" y="386" font-size="14" font-weight="700" fill="#2d2d3a" text-anchor="middle">One more rule for every new problem</text>
+  <text x="220" y="414" font-size="13" fill="#2f7d4f" text-anchor="middle">✔ clear, easy to check</text>
+  <text x="220" y="436" font-size="13" fill="#b03a3a" text-anchor="middle">✘ rules pile up, news travels slowly</text>
+  <text x="220" y="464" font-size="12" fill="#55556a" text-anchor="middle" font-style="italic">most of this harness today</text>
+
+  <text x="455" y="258" font-size="20" font-weight="700" fill="#8a8aa0" text-anchor="middle">vs</text>
+
+  <!-- NATURE -->
+  <rect x="490" y="20" width="450" height="460" rx="18" fill="#eaf6ec" stroke="#2f7d4f" stroke-width="2"/>
+  <text x="715" y="58" font-size="22" font-weight="700" fill="#1d4d31" text-anchor="middle">🌿 Nature</text>
+  <text x="715" y="80" font-size="13" fill="#2f5f40" text-anchor="middle">signals that rise, act, and fade on their own</text>
+
+  <!-- row 1 reflex -->
+  <g>
+    <circle cx="530" cy="128" r="24" fill="#ffffff" stroke="#2f7d4f" stroke-width="2"/>
+    <text x="530" y="138" font-size="24" text-anchor="middle">🔥</text>
+    <text x="566" y="117" font-size="15" font-weight="700" fill="#1d4d31">Reflex</text>
+    <text x="566" y="135" font-size="12" fill="#2f5f40">a hand pulls back from fire before you think</text>
+    <text x="566" y="153" font-size="12" fill="#5b4a8a">→ the going-in-circles alarm</text>
+    <rect x="828" y="102" width="98" height="24" rx="12" fill="#fff4d6" stroke="#b8860b"/>
+    <text x="877" y="119" font-size="12" fill="#5a4300" text-anchor="middle">👀 watching</text>
+  </g>
+
+  <!-- row 2 immune memory -->
+  <g>
+    <circle cx="530" cy="218" r="24" fill="#ffffff" stroke="#2f7d4f" stroke-width="2"/>
+    <text x="530" y="228" font-size="24" text-anchor="middle">🛡️</text>
+    <text x="566" y="207" font-size="15" font-weight="700" fill="#1d4d31">Immune memory</text>
+    <text x="566" y="225" font-size="12" fill="#2f5f40">the body remembers every old infection</text>
+    <text x="566" y="243" font-size="12" fill="#5b4a8a">→ every old mistake becomes an exam question</text>
+    <rect x="828" y="192" width="98" height="24" rx="12" fill="#e2f3e7" stroke="#2f7d4f"/>
+    <text x="877" y="209" font-size="12" fill="#1d4d31" text-anchor="middle">✅ working</text>
+  </g>
+
+  <!-- row 3 ant trails -->
+  <g>
+    <circle cx="530" cy="308" r="24" fill="#ffffff" stroke="#2f7d4f" stroke-width="2"/>
+    <text x="530" y="318" font-size="24" text-anchor="middle">🐜</text>
+    <text x="566" y="297" font-size="15" font-weight="700" fill="#1d4d31">Fading trails</text>
+    <text x="566" y="315" font-size="12" fill="#2f5f40">ants mark the way; old marks fade</text>
+    <text x="566" y="333" font-size="12" fill="#5b4a8a">→ extra care where things broke recently</text>
+    <rect x="828" y="282" width="98" height="24" rx="12" fill="#f1f1f4" stroke="#6b6b80"/>
+    <text x="877" y="299" font-size="12" fill="#2d2d3a" text-anchor="middle">💡 idea</text>
+  </g>
+
+  <!-- row 4 hive -->
+  <g>
+    <circle cx="530" cy="398" r="24" fill="#ffffff" stroke="#2f7d4f" stroke-width="2"/>
+    <text x="530" y="408" font-size="24" text-anchor="middle">🐝</text>
+    <text x="566" y="387" font-size="15" font-weight="700" fill="#1d4d31">Hive</text>
+    <text x="566" y="405" font-size="12" fill="#2f5f40">no boss; every bee reads the same signals</text>
+    <text x="566" y="423" font-size="12" fill="#5b4a8a">→ helpers react to a shared board</text>
+    <rect x="828" y="372" width="98" height="24" rx="12" fill="#f1f1f4" stroke="#6b6b80"/>
+    <text x="877" y="389" font-size="12" fill="#2d2d3a" text-anchor="middle">🗓️ planned</text>
+  </g>
+
+  <text x="715" y="464" font-size="12" fill="#2f5f40" text-anchor="middle" font-style="italic">where the harness is growing</text>
+</svg>

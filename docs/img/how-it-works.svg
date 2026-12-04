@@ -29,7 +29,7 @@
   <text x="472" y="262" font-size="18" font-weight="700" fill="#2b2140" text-anchor="middle">The AI apprentice</text>
   <text x="472" y="284" font-size="13" fill="#4a4060" text-anchor="middle">very fast, very eager,</text>
   <text x="472" y="302" font-size="13" fill="#4a4060" text-anchor="middle">forgets everything overnight</text>
-  <text x="472" y="336" font-size="13" fill="#8a5a00" text-anchor="middle">🌀 notices when it goes in circles</text>
+  <text x="472" y="336" font-size="13" fill="#8a5a00" text-anchor="middle">🌀 reflex: notices when it goes in circles</text>
 
   <!-- what it reads: rules + spellbooks -->
   <g>

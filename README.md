@@ -32,12 +32,16 @@ Claude, Codex, or a model running on your own laptop - and you can keep several 
 Moving from Gryffindor to Slytherin means refitting a few doors (the guards and the exam speak Claude Code's dialect today),
 not rebuilding the castle. In my own setup a second vendor and a local model already work next to Claude.
 
-### An office, or a body?
+### 🏛️ Organization or 🌿 nature?
 
-| 🏢 Office | 🫀 Body |
-|---|---|
-| A written rule for every case. Clear, but rules pile up. | A reflex that fires on a signal and fades when it is gone - like pulling your hand back from a hot stove. |
-| Most of this harness today. | 🌀 The going-in-circles alarm is the first reflex. Watching since December 2026, not blocking yet. |
+Most ways to keep AI in line copy a company: a tree of bosses and one more rule for every new problem.
+Nature does it differently. Living things - from ants to people - run on signals that rise, act and fade by themselves.
+No ant reads a rulebook, yet the colony finds food. This harness is slowly growing from the left side to the right.
+
+![Organization: a tree of bosses and a pile of rules. Nature: reflex, immune memory, fading trails, a hive](docs/img/organization-vs-nature.svg)
+
+The going-in-circles reflex runs in watch-only mode until its log shows how often it would have been wrong.
+Design notes: [`docs/frustration-hook-2026-12/`](docs/frustration-hook-2026-12/README.md).
 
 ## For wizards
 
