@@ -1,88 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-  <title>Two ways to keep an AI apprentice in line: organization (a hierarchy and a rule for every case) and nature (reflexes and signals that fade)</title>
-  <rect x="0" y="0" width="960" height="500" rx="22" fill="#fbf8f1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <title>Fig. 1. Hierarchical control versus signal-based control: an organization tree with a growing rule set, and the retry-loop reflex signal crossing two thresholds and resetting on progress</title>
+  <defs>
+    <marker id="up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="500" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="959" height="499" fill="none" stroke="#d0d7de"/>
 
-  <!-- ORGANIZATION -->
-  <rect x="20" y="20" width="400" height="460" rx="18" fill="#f1f1f4" stroke="#6b6b80" stroke-width="2"/>
-  <text x="220" y="58" font-size="22" font-weight="700" fill="#2d2d3a" text-anchor="middle">🏛️ Organization</text>
-  <text x="220" y="80" font-size="13" fill="#55556a" text-anchor="middle">a tree of bosses, a rule for every case</text>
+  <!-- PANEL A -->
+  <text x="30" y="40" font-size="15" font-weight="700" fill="#1f2328">A</text>
+  <text x="50" y="40" font-size="15" fill="#1f2328">Hierarchical control</text>
 
-  <g stroke="#8a8aa0" stroke-width="2" fill="none">
-    <path d="M220 132 L120 182"/><path d="M220 132 L320 182"/>
-    <path d="M120 222 L75 272"/><path d="M120 222 L165 272"/>
-    <path d="M320 222 L275 272"/><path d="M320 222 L365 272"/>
+  <g font-size="12" fill="#1f2328" text-anchor="middle">
+    <rect x="180" y="62" width="110" height="28" rx="3" fill="#f6f8fa" stroke="#57606a"/>
+    <text x="235" y="80">top session</text>
+    <rect x="75" y="132" width="110" height="28" rx="3" fill="#f6f8fa" stroke="#57606a"/>
+    <text x="130" y="150">coordinator</text>
+    <rect x="285" y="132" width="110" height="28" rx="3" fill="#f6f8fa" stroke="#57606a"/>
+    <text x="340" y="150">coordinator</text>
+    <rect x="35" y="202" width="80" height="26" rx="3" fill="#ffffff" stroke="#8c959f"/><text x="75" y="219">session</text>
+    <rect x="145" y="202" width="80" height="26" rx="3" fill="#ffffff" stroke="#8c959f"/><text x="185" y="219">session</text>
+    <rect x="245" y="202" width="80" height="26" rx="3" fill="#ffffff" stroke="#8c959f"/><text x="285" y="219">session</text>
+    <rect x="355" y="202" width="80" height="26" rx="3" fill="#ffffff" stroke="#8c959f"/><text x="395" y="219">session</text>
   </g>
-  <g text-anchor="middle">
-    <circle cx="220" cy="112" r="24" fill="#ffffff" stroke="#6b6b80" stroke-width="2"/>
-    <text x="220" y="122" font-size="26">👑</text>
-    <circle cx="120" cy="202" r="22" fill="#ffffff" stroke="#6b6b80" stroke-width="2"/>
-    <text x="120" y="211" font-size="22">🧑‍💼</text>
-    <circle cx="320" cy="202" r="22" fill="#ffffff" stroke="#6b6b80" stroke-width="2"/>
-    <text x="320" y="211" font-size="22">🧑‍💼</text>
-    <circle cx="75" cy="290" r="19" fill="#ffffff" stroke="#6b6b80" stroke-width="2"/><text x="75" y="298" font-size="19">🤖</text>
-    <circle cx="165" cy="290" r="19" fill="#ffffff" stroke="#6b6b80" stroke-width="2"/><text x="165" y="298" font-size="19">🤖</text>
-    <circle cx="275" cy="290" r="19" fill="#ffffff" stroke="#6b6b80" stroke-width="2"/><text x="275" y="298" font-size="19">🤖</text>
-    <circle cx="365" cy="290" r="19" fill="#ffffff" stroke="#6b6b80" stroke-width="2"/><text x="365" y="298" font-size="19">🤖</text>
+  <g stroke="#57606a" stroke-width="1.3" fill="none">
+    <line x1="130" y1="132" x2="215" y2="93" marker-end="url(#up)"/>
+    <line x1="340" y1="132" x2="255" y2="93" marker-end="url(#up)"/>
+    <line x1="75" y1="202" x2="115" y2="163" marker-end="url(#up)"/>
+    <line x1="185" y1="202" x2="145" y2="163" marker-end="url(#up)"/>
+    <line x1="285" y1="202" x2="325" y2="163" marker-end="url(#up)"/>
+    <line x1="395" y1="202" x2="355" y2="163" marker-end="url(#up)"/>
   </g>
-  <text x="400" y="152" font-size="12" fill="#55556a" text-anchor="end">reports go</text>
-  <text x="400" y="167" font-size="12" fill="#55556a" text-anchor="end">up the tree ⬆</text>
+  <text x="440" y="112" font-size="11" fill="#57606a" text-anchor="end">reports flow upward</text>
 
-  <text x="220" y="356" font-size="26" text-anchor="middle">📜📜📜📜📜📜</text>
-  <text x="220" y="386" font-size="14" font-weight="700" fill="#2d2d3a" text-anchor="middle">One more rule for every new problem</text>
-  <text x="220" y="414" font-size="13" fill="#2f7d4f" text-anchor="middle">✔ clear, easy to check</text>
-  <text x="220" y="436" font-size="13" fill="#b03a3a" text-anchor="middle">✘ rules pile up, news travels slowly</text>
-  <text x="220" y="464" font-size="12" fill="#55556a" text-anchor="middle" font-style="italic">most of this harness today</text>
-
-  <text x="455" y="258" font-size="20" font-weight="700" fill="#8a8aa0" text-anchor="middle">vs</text>
-
-  <!-- NATURE -->
-  <rect x="490" y="20" width="450" height="460" rx="18" fill="#eaf6ec" stroke="#2f7d4f" stroke-width="2"/>
-  <text x="715" y="58" font-size="22" font-weight="700" fill="#1d4d31" text-anchor="middle">🌿 Nature</text>
-  <text x="715" y="80" font-size="13" fill="#2f5f40" text-anchor="middle">signals that rise, act, and fade on their own</text>
-
-  <!-- row 1 reflex -->
-  <g>
-    <circle cx="530" cy="128" r="24" fill="#ffffff" stroke="#2f7d4f" stroke-width="2"/>
-    <text x="530" y="138" font-size="24" text-anchor="middle">🔥</text>
-    <text x="566" y="117" font-size="15" font-weight="700" fill="#1d4d31">Reflex</text>
-    <text x="566" y="135" font-size="12" fill="#2f5f40">a hand pulls back from fire before you think</text>
-    <text x="566" y="153" font-size="12" fill="#5b4a8a">→ the going-in-circles alarm</text>
-    <rect x="828" y="102" width="98" height="24" rx="12" fill="#fff4d6" stroke="#b8860b"/>
-    <text x="877" y="119" font-size="12" fill="#5a4300" text-anchor="middle">👀 watching</text>
+  <!-- rule growth chart -->
+  <g stroke="#1f2328" stroke-width="1">
+    <line x1="80" y1="420" x2="420" y2="420"/>
+    <line x1="80" y1="420" x2="80" y2="282"/>
   </g>
-
-  <!-- row 2 immune memory -->
-  <g>
-    <circle cx="530" cy="218" r="24" fill="#ffffff" stroke="#2f7d4f" stroke-width="2"/>
-    <text x="530" y="228" font-size="24" text-anchor="middle">🛡️</text>
-    <text x="566" y="207" font-size="15" font-weight="700" fill="#1d4d31">Immune memory</text>
-    <text x="566" y="225" font-size="12" fill="#2f5f40">the body remembers every old infection</text>
-    <text x="566" y="243" font-size="12" fill="#5b4a8a">→ every old mistake becomes an exam question</text>
-    <rect x="828" y="192" width="98" height="24" rx="12" fill="#e2f3e7" stroke="#2f7d4f"/>
-    <text x="877" y="209" font-size="12" fill="#1d4d31" text-anchor="middle">✅ working</text>
+  <polyline points="80,416 130,402 180,388 230,372 280,357 330,342 380,327 415,316" fill="none" stroke="#57606a" stroke-width="2"/>
+  <g fill="#57606a">
+    <circle cx="130" cy="402" r="3"/><circle cx="180" cy="388" r="3"/><circle cx="230" cy="372" r="3"/>
+    <circle cx="280" cy="357" r="3"/><circle cx="330" cy="342" r="3"/><circle cx="380" cy="327" r="3"/>
   </g>
+  <text x="250" y="440" font-size="11" fill="#57606a" text-anchor="middle">incidents handled</text>
+  <text x="66" y="352" font-size="11" fill="#57606a" text-anchor="middle" transform="rotate(-90 66 352)">rules in force</text>
+  <text x="100" y="296" font-size="11" fill="#1f2328">each new failure adds a rule; nothing decays</text>
 
-  <!-- row 3 ant trails -->
-  <g>
-    <circle cx="530" cy="308" r="24" fill="#ffffff" stroke="#2f7d4f" stroke-width="2"/>
-    <text x="530" y="318" font-size="24" text-anchor="middle">🐜</text>
-    <text x="566" y="297" font-size="15" font-weight="700" fill="#1d4d31">Fading trails</text>
-    <text x="566" y="315" font-size="12" fill="#2f5f40">ants mark the way; old marks fade</text>
-    <text x="566" y="333" font-size="12" fill="#5b4a8a">→ extra care where things broke recently</text>
-    <rect x="828" y="282" width="98" height="24" rx="12" fill="#f1f1f4" stroke="#6b6b80"/>
-    <text x="877" y="299" font-size="12" fill="#2d2d3a" text-anchor="middle">💡 idea</text>
+  <!-- PANEL B -->
+  <text x="490" y="40" font-size="15" font-weight="700" fill="#1f2328">B</text>
+  <text x="510" y="40" font-size="15" fill="#1f2328">Signal-based control: the retry-loop observer</text>
+
+  <!-- axes: x from 540 to 920 (calls 1..12, 30px each starting 555), baseline y=400, unit 45px -->
+  <g stroke="#1f2328" stroke-width="1">
+    <line x1="540" y1="400" x2="925" y2="400"/>
+    <line x1="540" y1="400" x2="540" y2="70"/>
   </g>
+  <g font-size="10" fill="#57606a" text-anchor="end">
+    <text x="534" y="404">0</text><text x="534" y="359">1</text><text x="534" y="314">2</text>
+    <text x="534" y="269">3</text><text x="534" y="224">4</text><text x="534" y="179">5</text>
+  </g>
+  <text x="518" y="235" font-size="11" fill="#57606a" text-anchor="middle" transform="rotate(-90 518 235)">signal: same-signature failure streak</text>
 
-  <!-- row 4 hive -->
-  <g>
-    <circle cx="530" cy="398" r="24" fill="#ffffff" stroke="#2f7d4f" stroke-width="2"/>
-    <text x="530" y="408" font-size="24" text-anchor="middle">🐝</text>
-    <text x="566" y="387" font-size="15" font-weight="700" fill="#1d4d31">Hive</text>
-    <text x="566" y="405" font-size="12" fill="#2f5f40">no boss; every bee reads the same signals</text>
-    <text x="566" y="423" font-size="12" fill="#5b4a8a">→ helpers react to a shared board</text>
-    <rect x="828" y="372" width="98" height="24" rx="12" fill="#f1f1f4" stroke="#6b6b80"/>
-    <text x="877" y="389" font-size="12" fill="#2d2d3a" text-anchor="middle">🗓️ planned</text>
+  <!-- thresholds -->
+  <line x1="540" y1="265" x2="925" y2="265" stroke="#9a6700" stroke-width="1.2" stroke-dasharray="6 4"/>
+  
+  <line x1="540" y1="175" x2="925" y2="175" stroke="#cf222e" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <g font-size="11">
+    <line x1="560" y1="86" x2="590" y2="86" stroke="#cf222e" stroke-width="1.2" stroke-dasharray="6 4"/>
+    <text x="598" y="90" fill="#cf222e">rung 2 at 5: logged (proposed: stop and escalate)</text>
+    <line x1="560" y1="106" x2="590" y2="106" stroke="#9a6700" stroke-width="1.2" stroke-dasharray="6 4"/>
+    <text x="598" y="110" fill="#9a6700">rung 1 at 3: logged (proposed: stop blind edits)</text>
+    <line x1="560" y1="126" x2="590" y2="126" stroke="#0969da" stroke-width="2.2"/>
+    <text x="598" y="130" fill="#0969da">signal</text>
   </g>
 
-  <text x="715" y="464" font-size="12" fill="#2f5f40" text-anchor="middle" font-style="italic">where the harness is growing</text>
+  <!-- signal: calls 1-4 fail (1..4), call 5 progress (0), calls 6-10 fail (1..5), call 11 progress (0), call 12 fail (1) -->
+  <polyline fill="none" stroke="#0969da" stroke-width="2.2"
+    points="540,400 555,400 555,355 585,355 585,310 615,310 615,265 645,265 645,220 675,220 675,400 705,400 705,355 735,355 735,310 765,310 765,265 795,265 795,220 825,220 825,175 855,175 855,400 885,400 885,355 915,355"/>
+  <!-- threshold crossings -->
+  <circle cx="615" cy="265" r="4" fill="#9a6700"/>
+  <circle cx="765" cy="265" r="4" fill="#9a6700"/>
+  <circle cx="825" cy="175" r="4" fill="#cf222e"/>
+
+  <!-- event markers under axis -->
+  <g fill="#1f2328">
+    <circle cx="555" cy="414" r="4"/><circle cx="585" cy="414" r="4"/><circle cx="615" cy="414" r="4"/><circle cx="645" cy="414" r="4"/>
+    <circle cx="705" cy="414" r="4"/><circle cx="735" cy="414" r="4"/><circle cx="765" cy="414" r="4"/><circle cx="795" cy="414" r="4"/><circle cx="825" cy="414" r="4"/>
+    <circle cx="885" cy="414" r="4"/>
+  </g>
+  <g fill="#ffffff" stroke="#1a7f37" stroke-width="1.8">
+    <circle cx="675" cy="414" r="4"/><circle cx="855" cy="414" r="4"/>
+  </g>
+  <text x="675" y="438" font-size="10" fill="#1a7f37" text-anchor="middle">progress</text>
+  <text x="855" y="438" font-size="10" fill="#1a7f37" text-anchor="middle">progress</text>
+  <text x="732" y="452" font-size="11" fill="#57606a" text-anchor="middle">consecutive tool calls   ● failure, same signature   ○ progress (reset)</text>
+
+  <!-- caption -->
+  <text x="30" y="474" font-size="11.5" fill="#1f2328"><tspan font-weight="700">Fig. 1.</tspan> A: control by hierarchy and an ever-growing rule set. Both panels are schematic, not measured data.</text>
+  <text x="30" y="491" font-size="11.5" fill="#1f2328">B: the retry-loop observer - a local signal rises with fruitless repetition, crosses thresholds and resets on progress. It only logs today.</text>
 </svg>

@@ -1,47 +1,47 @@
 # sorcerers-stone 🧙
 
-**Turns an eager apprentice's work into something you can trust.**
+**Turns an eager apprentice's work into something you can check.**
 
 > *Slow is smooth, smooth is fast.*
 
-A personal harness for AI coding agents, built on [Claude Code](https://code.claude.com): the rules, spellbooks and guards I work inside every day.
-Explained for **Muggles** first, for **wizards** below.
+**Abstract.** A Node.js reliability layer for [Claude Code](https://code.claude.com). Claude Code runs the agent loop;
+this repo adds tool hooks, regression evals for rules and skills, and a workflow that turns recurring failures into
+proposed changes. New guards watch before they block. A closing section asks whether agents should be steered less like
+an organization and more like a living system: [Organization vs nature](#organization-vs-nature).
 
-![How it works: a wizard, an eager AI apprentice, and what keeps the apprentice safe](docs/img/how-it-works.svg)
+**Verify it yourself** (plain Node, no dependencies):
 
-## For Muggles
+```
+node tools/guard/test-retry-loop.mjs   # the retry-loop observer, 8 cases
+node tools/evals/test-checks.mjs       # every eval check can both pass and fail
+```
+
+Full eval runs call the model and need a private config directory; see [Config evals](#for-wizards).
+
+**Contents:** [The harness, for Muggles](#the-harness-for-muggles) · [For wizards](#for-wizards) · [Organization vs nature](#organization-vs-nature)
+
+## The harness, for Muggles
 
 Programmers who work with AI are a bit like wizards now: they say what they want, and an AI apprentice does it.
 The apprentice is brilliant and eager - and forgets everything overnight.
-This repo is everything I gave my apprentice so that eagerness never turns into a mess.
+This repo is everything I gave my apprentice so that its work stays checkable.
+
+![How it works: a wizard, an eager AI apprentice, and what keeps the apprentice safe](docs/img/how-it-works.svg)
 
 | | | |
 |:-:|---|---|
-| 📜 | **House rules** | A short list the apprentice reads every morning: *ask before you change things, never guess a password.* |
-| 📚 | **Spellbooks** | It reads only the titles, then opens the one book today's job needs. |
-| 💂 | **Gate guard** | Covers secrets with a sticker before the apprentice sees them, and stops dangerous moves. |
 | 👀 | **New guards watch first** | A new guard stops nobody at first. It writes down whom it *would* have stopped, so I can check how often it is wrong. |
-| 🌀 | **Going-in-circles alarm** | Pulling the same stuck door ten times won't open it. Three identical failures in a row, and the alarm notices. |
-| 📝 | **Exam before new rules** | Every old mistake becomes an exam question. A rule change passes only if the apprentice gets all of them right three times. |
-| 📔 | **Diary and looking back** | Every day is written down. Mistakes turn into better rules - but only the ones I approve. |
+| 🌀 | **Going-in-circles alarm** | Pulling the same stuck door ten times won't open it. Three identical failures in a row, and the alarm notes it. |
+| 📝 | **Exam before new rules** | Some old mistakes became exam questions (5 so far). Before changing a rule I run the exam: 3 tries each, one miss fails. |
+
+The gate guard's list of dangerous moves is not published; the secret-covering part is.
 
 ### 🎩 No Sorting Hat
 
 No hat decides which AI house you belong to. The house rules and spellbooks are plain text that any apprentice can read -
 Claude, Codex, or a model running on your own laptop - and you can keep several at once.
 Moving from Gryffindor to Slytherin means refitting a few doors (the guards and the exam speak Claude Code's dialect today),
-not rebuilding the castle. In my own setup a second vendor and a local model already work next to Claude.
-
-### 🏛️ Organization or 🌿 nature?
-
-Most ways to keep AI in line copy a company: a tree of bosses and one more rule for every new problem.
-Nature does it differently. Living things - from ants to people - run on signals that rise, act and fade by themselves.
-No ant reads a rulebook, yet the colony finds food. This harness is slowly growing from the left side to the right.
-
-![Organization: a tree of bosses and a pile of rules. Nature: reflex, immune memory, fading trails, a hive](docs/img/organization-vs-nature.svg)
-
-The going-in-circles reflex runs in watch-only mode until its log shows how often it would have been wrong.
-Design notes: [`docs/frustration-hook-2026-12/`](docs/frustration-hook-2026-12/README.md).
+not rebuilding the castle. In my private setup a second vendor and a local model already work next to Claude.
 
 ## For wizards
 
@@ -60,7 +60,7 @@ what the agent knows, what it may do, and how I find out that it behaves.
 | `CLAUDE.md`, `rules/` | 📜 House rules | Always-loaded instructions, kept small; [`rules/`](rules) has 8 language-agnostic files |
 | `skills/` | 📚 Spellbooks | On-demand skills, loaded by description; map in [`skills/README.md`](skills/README.md) |
 | `agents/` | | 3 subagents: `architect`, `csharp-expert`, `critical-thinking` |
-| `tools/guard/`, `tools/check-docs.mjs` | 💂 Gate guard, 🌀 alarm | Hook scripts |
+| `tools/guard/`, `tools/check-docs.mjs` | 💂 Gate guard, 🌀 alarm | Hook scripts; the alarm is `retry-loop.mjs`, the retry-loop observer |
 | `evals/`, `tools/evals/` | 📝 Exam | Config evals |
 | `tools/history/`, `skills/retro/` | 📔 Diary, looking back | History log and `/retro` |
 | `GLOSSARY.md` | | Terms of the harness itself |
@@ -95,7 +95,7 @@ Secrets in the agent's own commands go through `tools/secrets/with-secret.mjs NA
 Each eval in `evals/` is a real failure found by `/retro`: a prompt, a fixture and checks.
 `node tools/evals/run.mjs [name...]` runs each one headless on a fresh copy of its fixture, under a snapshot of the configuration being tested, 3 times; one failed run fails the eval.
 `tools/evals/test-checks.mjs` proves every check can both pass and fail before it is trusted.
-In a test run, removing a rule turned its eval red.
+In a test run, removing a rule turned its eval red; a single run caught it 3 times in 5, hence 3 runs per eval.
 
 The runner is written for my setup (a dedicated, logged-in config directory prepared by an unpublished bootstrap script). Read it as a reference; the eval format, checks and `tools/evals/transcript.mjs` work on their own.
 
@@ -142,3 +142,22 @@ node tools/evals/test-transcript.mjs       node tools/evals/test-aggregate.mjs
 Don't duplicate built-ins. Complex tasks: orchestrator + workers, or executor + advisor ([`rules/orchestration.md`](rules/orchestration.md)). Models: always the latest one in a role - `fable` to plan, `opus` by default, `sonnet` to execute, `haiku` for bulk.
 
 </details>
+
+## Organization vs nature
+
+Many agent harnesses borrow their control model from organizations: a hierarchy that routes reports upward and a
+rule set that grows with every incident (Fig. 1A). Rules are explicit and easy to audit, but they accumulate, and a
+failure reaches the right place only through the chain. Living systems control behaviour differently: local signals
+that rise with a stimulus and reset or fade without central coordination (Fig. 1B).
+
+![Fig. 1. A: hierarchical control with a growing rule set. B: the retry-loop observer signal crossing two thresholds and resetting on progress](docs/img/organization-vs-nature.svg)
+
+| Mechanism in living systems | Principle | Counterpart in this harness | Status |
+|---|---|---|---|
+| Reflex arc | Fixed local response to a stimulus, no central decision | Retry-loop observer: a same-signature failure streak, thresholds at 3 and 5, reset on progress. Today it only logs; the response is proposed | Observe-only since 2026-12-01 |
+| Adaptive immune memory | Past exposure is stored and re-checked on the next contact | Config evals seeded from real failures | In use, run by hand |
+| Stigmergy, pheromone decay | Agents coordinate by marking a shared environment; marks fade | Per-file failure history with decay, raising caution where things broke recently | Idea |
+| Colony coordination | No central controller; members react to shared state | Sessions reacting to a shared board instead of reporting up a chain | Decided in my private setup, not piloted |
+
+The observer is allowed to block only after its log shows how often it would have fired wrongly. Known blind spots:
+failed edits and permission denials never reach it. Design notes: [`docs/frustration-hook-2026-12/`](docs/frustration-hook-2026-12/README.md).
