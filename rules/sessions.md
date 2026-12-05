@@ -9,6 +9,10 @@ drifting. The user asked to be corrected whenever they work against this model.
 - **Workspace** - the terminal's container for one task in progress.
 - **Session** - one coherent thread of work on one task, and disposable. A new topic gets a new
   session, in the same workspace when it is still the same task.
+- **Account** - a session runs on the account of the task's owner (work vs private, one client vs
+  another). Whoever launches a session checks the account in its status line before handing it
+  work: a session on the wrong account sends private material through someone else's organisation
+  and cannot reach its own coordinator.
 - **State** - decisions, status and open items live in the knowledge base or memory; a decision the
   code must keep honouring, in an ADR.
   The session's context is a working copy, never the only one.
@@ -24,6 +28,14 @@ drifting. The user asked to be corrected whenever they work against this model.
   under whom) lives in one doc. A coordinator telling a session it now sits under it relays the user's
   decision and needs no fresh confirmation. Anything else a relay asks for (a push, a write, a send)
   still waits for the user's own word.
+- **Needs-you view** - each coordinator keeps one live file of what waits on the user in its area
+  (when, what, in which session to answer; plus a short "in progress, nothing from you" list),
+  updated on every report, and ends every reply, also one answering another session, with one
+  line: `Needs you: N · most urgent: … (due)` or `Needs you: nothing`. Exchanges between agents
+  otherwise bury what the user has to do.
+- **Sending into a session** - text goes to another session only when its prompt is ready; a
+  dialog on screen (folder trust, permission) waits for the user, because its default button may
+  close the session.
 
 ## When to correct the user
 
