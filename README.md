@@ -58,13 +58,45 @@ what the agent knows, what it may do, and how I find out that it behaves.
 | Path | Muggle name | What it is |
 |---|---|---|
 | `CLAUDE.md`, `rules/` | 📜 House rules | Always-loaded instructions, kept small; [`rules/`](rules) has 8 language-agnostic files |
-| `skills/` | 📚 Spellbooks | On-demand skills, loaded by description; map in [`skills/README.md`](skills/README.md) |
+| `skills/` | 📚 Spellbooks | On-demand skills, loaded by description; map in [`skills/README.md`](skills/README.md); the ones I wrote or rewrote are listed under [Skills I wrote or rewrote](#for-wizards) |
 | `agents/` | | 3 subagents: `architect`, `csharp-expert`, `critical-thinking` |
 | `tools/guard/`, `tools/check-docs.mjs` | 💂 Gate guard, 🌀 alarm | Hook scripts; the alarm is `retry-loop.mjs`, the retry-loop observer |
 | `evals/`, `tools/evals/` | 📝 Exam | Config evals |
 | `tools/history/`, `skills/retro/` | 📔 Diary, looking back | History log and `/retro` |
 | `GLOSSARY.md` | | Terms of the harness itself |
 | `docs/` | | Notes for experiments still running |
+
+</details>
+
+<details>
+<summary><b>✍️ Skills I wrote or rewrote</b></summary>
+
+Most skills here started from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT) and keep their attribution line at the bottom of `SKILL.md`. These are the ones I wrote, or rewrote so far that little of the original is left.
+
+**Written here**
+
+| Skill | What it does |
+|---|---|
+| [`retro`](skills/retro) | Turns failures mined from the session history (interrupts, denied calls, corrections, repeated prompts) into proposed changes to rules, skills and hooks. Each proposal carries a command that proves the lesson holds; nothing lands without approval. |
+| [`learn`](skills/learn) | Notes one lesson mid-session for the next `/retro`, without touching the harness now. |
+| [`verification-strategies`](skills/verification-strategies) | Checks beyond the default test loop: a frozen outcome manifest for framework retargets, differential and golden-master tests, isolated probes for disputed tool behaviour, probes against the real dependency, large read-only jobs offloaded to the Claude API. |
+| [`route-work`](skills/route-work) | A decision table that names the skill fitting the work just described, so user-invoked flow skills are not missed. |
+| [`worktrees`](skills/worktrees) | Bootstraps a git worktree for one task: the gitignored config and secrets a fresh worktree lacks, dependencies, local services, ports. |
+| [`ollama`](skills/ollama) | Sends a task to a local model when the data must not leave the machine, with the checks that keep it local and the measured limits of where it is worth using. |
+| [`analyze`](skills/analyze) | Onboards an unfamiliar codebase in two phases (analysis, then generated `CLAUDE.md`, README and changelog), with a state file so a long run can resume. |
+
+**Adapted, heavily modified** (similarity to the closest upstream version)
+
+| Skill | Similarity | What changed |
+|---|---:|---|
+| [`implement`](skills/implement) | 15% | A short prompt became a per-ticket loop: tests first at agreed seams, verified with the project's real commands, a docs staleness check, stops before committing. |
+| [`handoff`](skills/handoff) | 16% | A fixed handover structure (state, decisions with reasons, traps and dead ends, open work, pointers) and, on request, a background session launched with the document as its prompt. |
+| [`teach`](skills/teach) | 16% | Rewritten at half the length around a mission, trusted sources before the model's own knowledge, and short interactive lessons. |
+| [`pr`](skills/pr) | 19% | Adds a test plan and a rule to pick the smallest visual of the change; trimmed to what a reviewer reads. |
+| [`improve-codebase-architecture`](skills/improve-codebase-architecture) | 24% | After picking a candidate: frame the problem, design the interface several ways in parallel, write an RFC. Text instead of an HTML report. |
+| [`spec-review`](skills/spec-review) | 24% | Renamed to sit beside the built-in `/code-review`; issue tracker removed; standards are the repo's rules plus a code-smell baseline. |
+
+Similarity is word-level (Python `difflib.SequenceMatcher` ratio) between each `SKILL.md` and every version of the same-named skill in the upstream history (`code-review` for `spec-review`; `improve-codebase-architecture` started from Matt Pocock's AI-engineer workshop project). A skill is listed here at 25% or below; `references/` files are not counted.
 
 </details>
 
@@ -86,6 +118,8 @@ Secret patterns: `tools/history/redaction.txt`, shared by the log, the hooks and
 Secrets in the agent's own commands go through `tools/secrets/with-secret.mjs NAME -- <command>`; the model only writes the name.
 
 **Not published:** the blocking denylist of shell commands and the pattern files of the observe-mode injection and risky-action gates. A public list of what a guard looks for is a map for getting around it.
+
+**First observe-log review** (2026-11-26 → 12-05, 9.5 days): the enforcing command guard matched 24 of 24,573 commands, 1 a false alarm; every false alarm was traced to the rule that fired, four rules were fixed with a test each, and no logged entry was an actual injection. Whether the outbound and MCP-write gates switch to enforce is still my call.
 
 </details>
 

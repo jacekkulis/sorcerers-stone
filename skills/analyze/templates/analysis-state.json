@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "projectName": "",
+  "projectPath": "",
+  "startedAt": "",
+  "lastUpdated": "",
+  "currentPhase": 1,
+  "currentStep": 1,
+  "complexity": "unknown",
+  "domains": [],
+  "completedSteps": [],
+  "failedSteps": [],
+  "outputs": {
+    "gitStats": "",
+    "onboarding": "",
+    "modulesOverview": "",
+    "keyFiles": "",
+    "dataFlow": "",
+    "codebaseOverview": "",
+    "claudeMd": "",
+    "readme": "",
+    "changelog": ""
+  },
+  "notes": []
+}

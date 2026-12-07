@@ -103,7 +103,9 @@ newer commit than the doc). It prints text and never blocks on input.
 **Run it as a step.** It is idempotent, so running it again costs nothing.
 
 Code newer than the doc means the doc is **suspect**, not wrong. It is a signal to read it, nothing
-more. Run it when:
+more. A doc read and found still true gets `reviewed: <sha> - <where the review is recorded>` in its
+frontmatter and is committed: that records the review and clears BEHIND honestly, unlike a touch
+made only to silence the check. Run it when:
 
 - You finished a change and are about to report it (see `CLAUDE.md §3` - invalidated docs are in scope).
 - Preparing a commit or PR (see `rules/git-workflow.md`).

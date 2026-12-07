@@ -65,6 +65,10 @@ The session writes status, decisions with their reason, and open items with owne
 the task's doc in the knowledge base (`rules/documentation.md`), and the task points to it.
 Reference shape: one doc per task.
 
+When the user says to close the session, the session checks its state is saved (committed, pushed
+or handed to the user, open items in the task doc or with the coordinator), then asks its
+coordinator to close it. The coordinator closes the session, not the user. Source: the user, 2026-12-06.
+
 When the work continues in a new session, the handover also writes a **start prompt** file next to
 the task doc: what to read first, the goal, the done condition and the working rules. The new
 session is launched from that file (in the terminal's new workspace when the user asks), so the

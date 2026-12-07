@@ -40,6 +40,7 @@ orchestrator the user did not ask for.
 | Context running short, or switching focus mid-work | `/handoff` |
 | Architecture drifting — shallow modules, tangled callers, hard to test | `/improve-codebase-architecture` |
 | Work finishing, with choices made that were never examined | `/decisions` |
+| A topic the user wants to learn across sessions | `/teach` |
 | The user corrects a recurring habit of the agent, or says "remember this for next time" | `/learn` |
 | The harness hooks should be installed, or the reminder or docs check never fires | `/setup-hooks` |
 | The same kind of mistake keeps coming back across sessions, or the session-start reminder reports a pile of failure cases | `/retro` |

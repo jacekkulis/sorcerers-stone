@@ -51,6 +51,7 @@ skills delegate to.
 | `research` | A background agent reads primary sources and files a cited note in the repo. |
 | `pr` | The PR body: smallest visual, before/after evidence, test plan, merge danger. |
 | `worktrees` | Bootstrapping a fresh worktree: local config, dependencies, services, ports, generated output. |
+| `ollama` | Task to a local model when the data must not leave the machine; bulk labelling over private data, weaker on review, design and tests. |
 
 ## Productivity
 
@@ -68,6 +69,7 @@ Session and knowledge management. User-invoked except where noted.
 | `learn` | A lesson surfaced mid-session; note it for the next retro without changing the harness now. |
 | `setup-hooks` | Wiring the session-start reminder and the docs check into your settings. |
 | `retro` | Failure cases have piled up (the session-start reminder says so). Turns them into proposals you land or reject; `/retro consolidate` audits budget, skill usage, lint and memory instead. |
+| `teach` | A topic worth learning across many sessions. |
 
 ## Architecture and craft
 
@@ -75,6 +77,7 @@ Session and knowledge management. User-invoked except where noted.
 |---|---|
 | `improve-codebase-architecture` | *(user-invoked)* Shallow modules, tangled callers, hard to test. Designs the interface several ways in parallel. |
 | `design-patterns` | Naming or implementing a GoF pattern. |
+| `analyze` | Onboarding an unfamiliar project. Generates the initial docs — never re-run to update them. |
 
 ## Stack and project
 
