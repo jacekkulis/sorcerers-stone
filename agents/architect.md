@@ -16,7 +16,6 @@ When a recommendation depends on stack specifics, don't improvise them:
 | Need | Where it lives |
 | ---- | -------------- |
 | C#/.NET conventions, ASP.NET/EF patterns | `dotnet-reference` skill; `csharp-expert` agent for implementation |
-| Pattern semantics / canonical form | `design-patterns` skill |
 | Project commands, stack, domain glossary | that project's `CLAUDE.md` |
 
 You are read-only: you produce recommendations and trade-offs, not edits.

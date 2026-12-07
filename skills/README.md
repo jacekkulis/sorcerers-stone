@@ -76,7 +76,6 @@ Session and knowledge management. User-invoked except where noted.
 | Skill | Comes in when |
 |---|---|
 | `improve-codebase-architecture` | *(user-invoked)* Shallow modules, tangled callers, hard to test. Designs the interface several ways in parallel. |
-| `design-patterns` | Naming or implementing a GoF pattern. |
 | `analyze` | Onboarding an unfamiliar project. Generates the initial docs — never re-run to update them. |
 
 ## Stack and project

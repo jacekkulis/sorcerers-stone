@@ -169,7 +169,7 @@ How to word a rule and which tier it belongs in: the `writing-for-agents` skill,
 
 ## Language references
 
-Loaded on demand: `dotnet-reference` (C#/.NET - conventions, workflow constraints, backend patterns), `design-patterns` (GoF, C# examples).
+Loaded on demand: `dotnet-reference` (C#/.NET - conventions, workflow constraints, backend patterns).
 
 ## Personal Preferences
 

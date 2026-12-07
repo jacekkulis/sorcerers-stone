@@ -23,3 +23,9 @@ this reference win over them.
   The old `Guidelines.md` at the repo root is deprecated.
 - Engineering practice: [ASP.NET Core engineering guidelines](https://github.com/dotnet/aspnetcore/wiki/Engineering-guidelines)
   (written for contributors to that repo; take the practices, not its process).
+
+---
+
+`references/backend-patterns.md` and `references/coding-standards.md` port the `backend-patterns` and
+`coding-standards` skills of [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code)
+(MIT) to C#, ASP.NET Core and EF Core; the example domain (markets) is theirs.
